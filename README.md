@@ -185,6 +185,12 @@ Releases and OTA updates are described in [docs/releasing.md](docs/releasing.md)
   WebCodecs
 - **Tooling:** Bun, Biome, Vite
 
+## 🔒 Privacy
+
+Tether has no telemetry and no account, and your device data stays on your
+computer. The [privacy policy](PRIVACY.md) lists what is stored, every
+network request and how to delete your data.
+
 ## 📄 License
 
 [MIT](LICENSE) © kewldan
