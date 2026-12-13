@@ -11,6 +11,7 @@ import { useLoginLaunch } from "@/features/settings/login";
 import { useAdb } from "@/lib/adb";
 import { useSettings } from "@/lib/settings";
 import { useApplyTheme } from "@/lib/theme";
+import { useCapturesDir } from "@/lib/useCapturesDir";
 
 const REDUCED_MOTION = { system: "user", on: "always", off: "never" } as const;
 
@@ -19,6 +20,7 @@ type Flow = "boot" | "onboarding" | "app";
 export function App() {
   useApplyTheme();
   useLoginLaunch();
+  useCapturesDir();
   const adb = useAdb((s) => s.adb);
   const setAdb = useAdb((s) => s.setAdb);
   const onboardingDone = useSettings((s) => s.onboardingDone);

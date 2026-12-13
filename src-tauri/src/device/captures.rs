@@ -180,7 +180,10 @@ pub async fn list(root: &Path) -> AppResult<Vec<Capture>> {
             if device.starts_with('.') {
                 continue;
             }
-            let mut inner = tokio::fs::read_dir(&path).await?;
+            // A chosen captures folder may hold folders we can't read.
+            let Ok(mut inner) = tokio::fs::read_dir(&path).await else {
+                continue;
+            };
             while let Some(file) = inner.next_entry().await? {
                 if let Some(c) = describe(&file.path(), Some(device.clone())).await {
                     out.push(c);

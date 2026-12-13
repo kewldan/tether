@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 
@@ -14,6 +15,8 @@ pub struct AppState {
     pub device_watcher: Mutex<Option<JoinHandle<()>>>,
     /// Cancellation flag of the running platform-tools download, if any.
     pub install_cancel: Mutex<Option<Arc<AtomicBool>>>,
+    /// Captures folder chosen in the settings; `None` is the default one.
+    pub captures_dir: Mutex<Option<PathBuf>>,
 }
 
 impl AppState {

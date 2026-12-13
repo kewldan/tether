@@ -1,7 +1,7 @@
 //! Overview page: live snapshot, reboot, screenshot, screen recording.
 
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
@@ -35,13 +35,51 @@ pub struct OverviewState {
     recordings: Mutex<HashMap<String, ActiveRecording>>,
 }
 
+/// Where screenshots and recordings go: the folder chosen in the settings,
+/// or `~/Pictures/Tether`.
 pub fn captures_root(app: &AppHandle) -> AppResult<PathBuf> {
+    if let Some(dir) = lock(&app.state::<AppState>().captures_dir).clone() {
+        return Ok(dir);
+    }
     let pictures = app
         .path()
         .picture_dir()
         .or_else(|_| app.path().home_dir())
         .map_err(|e| AppError::Io(std::io::Error::other(e.to_string())))?;
     Ok(pictures.join("Tether"))
+}
+
+/// The folder from the settings, `None` when it is unset.
+fn parse_captures_dir(dir: Option<&str>) -> AppResult<Option<PathBuf>> {
+    let Some(dir) = dir.filter(|d| !d.is_empty()) else {
+        return Ok(None);
+    };
+    let path = Path::new(dir);
+    if !path.is_absolute() {
+        return Err(AppError::InvalidInput(format!(
+            "the captures folder must be an absolute path: {dir:?}"
+        )));
+    }
+    Ok(Some(path.to_owned()))
+}
+
+/// Applies the captures folder from the settings (`null` = the default) to
+/// every command that saves or lists captures, and lets the webview load
+/// files from it.
+#[tauri::command]
+pub fn set_captures_dir(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    dir: Option<String>,
+) -> AppResult<()> {
+    let dir = parse_captures_dir(dir.as_deref())?;
+    if let Some(dir) = &dir {
+        app.asset_protocol_scope()
+            .allow_directory(dir, true)
+            .map_err(|e| AppError::InvalidInput(e.to_string()))?;
+    }
+    *lock(&state.captures_dir) = dir;
+    Ok(())
 }
 
 #[tauri::command]
@@ -220,4 +258,21 @@ pub fn recording_status(
             elapsed_ms: r.started.elapsed().as_millis() as u64,
             running: !*r.done.borrow(),
         })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_captures_dir() {
+        assert_eq!(parse_captures_dir(None).unwrap(), None);
+        assert_eq!(parse_captures_dir(Some("")).unwrap(), None);
+        assert!(parse_captures_dir(Some("Pictures/Tether")).is_err());
+        let dir = std::env::temp_dir();
+        assert_eq!(
+            parse_captures_dir(Some(&dir.to_string_lossy())).unwrap(),
+            Some(dir)
+        );
+    }
 }

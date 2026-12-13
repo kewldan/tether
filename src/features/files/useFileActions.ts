@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { useNavigation } from "@/app/navigation";
+import { useSettings } from "@/lib/settings";
 import type { AppError } from "@/lib/tauri";
 
 import {
@@ -17,7 +18,7 @@ import {
 } from "./api";
 import { join, parent } from "./paths";
 import { useRefreshFiles } from "./queries";
-import { useBrowser, useFilesPrefs } from "./store";
+import { useBrowser } from "./store";
 import { useTransfers } from "./transfers";
 
 export function errorText(error: unknown): string {
@@ -38,7 +39,7 @@ export function useFileActions(serial: string) {
   const navigate = useNavigation((s) => s.navigate);
 
   const downloadDir = useCallback(async () => {
-    const chosen = useFilesPrefs.getState().downloadDir;
+    const chosen = useSettings.getState().downloadsDir;
     return chosen ?? (await defaultDownloadDir());
   }, []);
 
@@ -92,7 +93,7 @@ export function useFileActions(serial: string) {
 
   const chooseDownloadDir = useCallback(async () => {
     const dir = await pickFolder(t("dialogs.downloadFolder"));
-    if (dir) useFilesPrefs.getState().setDownloadDir(dir);
+    if (dir) useSettings.getState().update({ downloadsDir: dir });
   }, [t]);
 
   const copyPath = useCallback(

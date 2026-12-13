@@ -2,19 +2,19 @@
 //! emulators, and the bookkeeping diagnostics needs (server restarts).
 
 use std::collections::VecDeque;
-use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
 use serde::{Deserialize, Serialize};
 use tauri::ipc::Channel;
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, State};
 
 use crate::adb::avd::{self, Avd};
 use crate::adb::devices::{self, Device, Transport};
 use crate::adb::server::{AdbServer, read_length_prefixed};
 use crate::adb::wireless::{self, MdnsService, ServiceKind};
+use crate::commands::overview::captures_root;
 use crate::device::summary::{self, DeviceSummary};
 use crate::error::{AppError, AppResult};
 use crate::state::{AppState, lock};
@@ -431,16 +431,8 @@ pub async fn devices_screenshot(
     app: AppHandle,
     state: State<'_, AppState>,
     serial: String,
-    dir: Option<String>,
 ) -> AppResult<String> {
-    let dir = match dir.filter(|d| !d.is_empty()) {
-        Some(d) => PathBuf::from(d),
-        None => app
-            .path()
-            .picture_dir()
-            .map_err(|e| AppError::Device(e.to_string()))?
-            .join("Tether"),
-    };
+    let dir = captures_root(&app)?;
     let png = state.server.exec(&serial, "screencap -p").await?;
     if !png.starts_with(b"\x89PNG") {
         let head = &png[..png.len().min(200)];

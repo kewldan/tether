@@ -35,7 +35,6 @@ import { useConnectSheet } from "@/features/devices/sheetStore";
 import { useDevices } from "@/features/devices/store";
 import { Segmented } from "@/features/settings/Segmented";
 import { spring } from "@/lib/motion";
-import { useSettings } from "@/lib/settings";
 import type { AppError, Device } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 
@@ -331,9 +330,8 @@ function SelectionBar({
   const [busy, setBusy] = useState(false);
   const screenshotAll = async () => {
     setBusy(true);
-    const dir = useSettings.getState().capturesDir;
     const results = await Promise.allSettled(
-      serials.map((serial) => saveScreenshot(serial, dir)),
+      serials.map((serial) => saveScreenshot(serial)),
     );
     setBusy(false);
     const ok = results.filter((r) => r.status === "fulfilled").length;

@@ -26,6 +26,7 @@ import { deviceName } from "@/features/devices/naming";
 import { useDeviceInfo } from "@/features/devices/queries";
 import { useReadySerial, useSelectedDevice } from "@/features/devices/store";
 import { hasMod } from "@/lib/platform";
+import { useSettings } from "@/lib/settings";
 
 import { type FileEntry, isDirLike } from "./api";
 import { DragGhost } from "./components/DragGhost";
@@ -97,7 +98,7 @@ function FilesBrowser({ serial }: { serial: string }) {
   const compressTransfers = useFilesPrefs((s) => s.compressTransfers);
   const sort = useFilesPrefs((s) => s.sort);
   const view = useFilesPrefs((s) => s.view);
-  const downloadDir = useFilesPrefs((s) => s.downloadDir);
+  const downloadDir = useSettings((s) => s.downloadsDir);
   const layout = useFilesPrefs((s) => s.layout);
   const split = layout === "split";
   const localPath = useLocalBrowser((s) => s.path);
@@ -449,7 +450,9 @@ function FilesBrowser({ serial }: { serial: string }) {
               </DropdownMenuItem>
               {downloadDir && (
                 <DropdownMenuItem
-                  onClick={() => useFilesPrefs.getState().setDownloadDir(null)}
+                  onClick={() =>
+                    useSettings.getState().update({ downloadsDir: null })
+                  }
                 >
                   {t("actions.downloadFolderReset")}
                 </DropdownMenuItem>

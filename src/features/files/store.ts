@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import { useSettings } from "@/lib/settings";
+
 import { normalize } from "./paths";
 
 export type SortKey = "name" | "size" | "mtime" | "permissions";
@@ -20,8 +22,6 @@ interface FilesPrefs {
   showHidden: boolean;
   sort: { key: SortKey; desc: boolean };
   bookmarks: Bookmark[];
-  /** Local folder for downloads; null → the OS Downloads folder. */
-  downloadDir: string | null;
   /** Last folder per device serial. */
   lastPath: Record<string, string>;
   layout: Layout;
@@ -34,7 +34,6 @@ interface FilesPrefs {
   sortBy: (key: SortKey) => void;
   addBookmark: (bookmark: Bookmark) => void;
   removeBookmark: (path: string) => void;
-  setDownloadDir: (dir: string | null) => void;
   rememberPath: (serial: string, path: string) => void;
   setLayout: (layout: Layout) => void;
   setLocalPath: (path: string) => void;
@@ -49,7 +48,6 @@ export const useFilesPrefs = create<FilesPrefs>()(
       showHidden: false,
       sort: { key: "name", desc: false },
       bookmarks: [],
-      downloadDir: null,
       lastPath: {},
       layout: "single",
       localPath: null,
@@ -71,7 +69,6 @@ export const useFilesPrefs = create<FilesPrefs>()(
         ),
       removeBookmark: (path) =>
         set((s) => ({ bookmarks: s.bookmarks.filter((b) => b.path !== path) })),
-      setDownloadDir: (downloadDir) => set({ downloadDir }),
       rememberPath: (serial, path) =>
         set((s) => ({ lastPath: { ...s.lastPath, [serial]: path } })),
       setLayout: (layout) => set({ layout }),
@@ -79,7 +76,20 @@ export const useFilesPrefs = create<FilesPrefs>()(
       toggleCompression: () =>
         set((s) => ({ compressTransfers: !s.compressTransfers })),
     }),
-    { name: "tether.files" },
+    {
+      name: "tether.files",
+      version: 1,
+      // Version 0 kept its own downloads folder; it lives in the settings now.
+      migrate: (persisted, version) => {
+        const { downloadDir, ...prefs } = persisted as FilesPrefs & {
+          downloadDir?: string | null;
+        };
+        if (version === 0 && downloadDir) {
+          useSettings.getState().update({ downloadsDir: downloadDir });
+        }
+        return prefs as FilesPrefs;
+      },
+    },
   ),
 );
 

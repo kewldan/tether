@@ -74,6 +74,7 @@ pub fn run() {
             commands::overview::start_recording,
             commands::overview::stop_recording,
             commands::overview::recording_status,
+            commands::overview::set_captures_dir,
             commands::gallery::list_captures,
             commands::gallery::delete_capture,
             commands::gallery::read_capture,

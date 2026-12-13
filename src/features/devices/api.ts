@@ -102,6 +102,6 @@ export const launchAvd = (name: string) => invoke<void>("avd_launch", { name });
 export const deviceExec = (serial: string, command: string) =>
   invoke<string>("devices_exec", { serial, command });
 
-/** Saves a PNG screenshot into `dir` (default Pictures/Tether). */
-export const saveScreenshot = (serial: string, dir: string | null) =>
-  invoke<string>("devices_screenshot", { serial, dir });
+/** Saves a PNG screenshot into the captures folder. */
+export const saveScreenshot = (serial: string) =>
+  invoke<string>("devices_screenshot", { serial });

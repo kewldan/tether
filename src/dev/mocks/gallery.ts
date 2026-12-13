@@ -60,9 +60,15 @@ export function addMockCapture(
   return capture;
 }
 
+let capturesDir = "/Users/me/Pictures/Tether";
+
 const handlers: MockHandlers = {
+  set_captures_dir: ({ dir }) => {
+    capturesDir = (dir as string | null) ?? "/Users/me/Pictures/Tether";
+    return null;
+  },
   list_captures: (): CaptureList => ({
-    dir: "/Users/me/Pictures/Tether",
+    dir: capturesDir,
     captures: [...mockCaptures],
   }),
   delete_capture: ({ path }) => {
