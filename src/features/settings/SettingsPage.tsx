@@ -725,6 +725,8 @@ function useFilesRows(): Row[] {
 
 function useAboutRows(): Row[] {
   const { t } = useTranslation("settings");
+  const autoUpdateCheck = useSettings((s) => s.autoUpdateCheck);
+  const update = useSettings((s) => s.update);
   const navigate = useNavigation((s) => s.navigate);
   const { data: version } = useQuery({
     queryKey: ["app-version"],
@@ -741,6 +743,18 @@ function useAboutRows(): Row[] {
           <span className="font-mono tabular-nums">{version ?? "…"}</span>
           <UpdateButton />
         </>
+      ),
+    },
+    {
+      id: "autoUpdate",
+      title: t("about.autoUpdate.title"),
+      desc: t("about.autoUpdate.desc"),
+      control: (
+        <Switch
+          aria-label={t("about.autoUpdate.title")}
+          checked={autoUpdateCheck}
+          onCheckedChange={(on) => update({ autoUpdateCheck: on })}
+        />
       ),
     },
     {

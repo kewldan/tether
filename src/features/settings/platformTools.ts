@@ -21,16 +21,18 @@ export const platformToolsLatest = (force = false) =>
 /**
  * "New platform-tools available" for the active adb. The backend checks
  * Google's manifest at most daily; here it's asked once per session and
- * again when the active adb changes.
+ * again when the active adb changes. Never asked while automatic update
+ * checks are off.
  */
 export function usePlatformToolsUpdate() {
   const adb = useAdb((s) => s.adb);
   const install = adb.status === "found" ? adb.install : null;
   const dismissed = useSettings((s) => s.platformToolsDismissed);
+  const autoCheck = useSettings((s) => s.autoUpdateCheck);
   const { data } = useQuery({
     queryKey: ["platform-tools-latest", install?.path, install?.version],
     queryFn: () => platformToolsLatest(),
-    enabled: install !== null,
+    enabled: install !== null && autoCheck,
     staleTime: 6 * 60 * 60 * 1000,
     retry: false,
   });

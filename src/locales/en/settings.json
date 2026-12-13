@@ -162,6 +162,10 @@
       "title": "Tether",
       "desc": "Desktop home for adb · {{os}}"
     },
+    "autoUpdate": {
+      "title": "Check for updates automatically",
+      "desc": "Asks GitHub for new Tether versions and Google for new platform-tools. When off, use “Check for updates” above."
+    },
     "licenses": {
       "title": "Third-party software",
       "desc": "platform-tools are downloaded from Google under the Android SDK license; screen mirroring uses scrcpy (Apache 2.0).",

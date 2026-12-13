@@ -43,6 +43,8 @@ interface SettingsState {
   startHidden: boolean;
   /** platform-tools version whose "update available" dot was dismissed. */
   platformToolsDismissed: string | null;
+  /** Look for new Tether and platform-tools versions automatically. */
+  autoUpdateCheck: boolean;
   /** Patch any of the fields above. */
   update: (patch: Partial<SettingsValues>) => void;
 }
@@ -79,6 +81,7 @@ export const useSettings = create<SettingsState>()(
       closeToTray: false,
       startHidden: false,
       platformToolsDismissed: null,
+      autoUpdateCheck: true,
       update: (patch) => set(patch),
     }),
     { name: "tether.settings" },

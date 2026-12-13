@@ -166,6 +166,10 @@
       "title": "Tether",
       "desc": "Настольный дом для adb · {{os}}"
     },
+    "autoUpdate": {
+      "title": "Проверять обновления автоматически",
+      "desc": "Узнаёт о новых версиях Tether на GitHub и platform-tools у Google. Если выключено, обновления Tether можно проверить кнопкой выше."
+    },
     "licenses": {
       "title": "Сторонние компоненты",
       "desc": "platform-tools скачиваются у Google по лицензии Android SDK; трансляция экрана — scrcpy (Apache 2.0).",
