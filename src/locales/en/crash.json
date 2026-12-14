@@ -1,0 +1,21 @@
+{
+  "app": {
+    "title": "Tether ran into an error",
+    "desc": "Restart to continue. Your settings and files are safe."
+  },
+  "section": {
+    "title": "This section ran into an error",
+    "desc": "The rest of Tether still works. Try again, or restart if it keeps happening."
+  },
+  "retry": "Try again",
+  "restart": "Restart Tether",
+  "copy": "Copy details",
+  "copied": "Details copied",
+  "copyFailed": "Couldn't copy the details",
+  "showLog": "Show log",
+  "logFailed": "Couldn't open the log folder",
+  "notice": {
+    "title": "Tether closed unexpectedly last time",
+    "desc": "The reason is in the log. Attach it if you report the problem."
+  }
+}

@@ -40,6 +40,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { revealLog } from "@/features/crash/report";
 import { useMirrorDefaultsSettings } from "@/features/mirror/useMirrorDefaultsSettings";
 import { useNotificationSettings } from "@/features/notifications/useNotificationSettings";
 import {
@@ -791,6 +792,22 @@ function useAboutRows(): Row[] {
           onClick={() => navigate("diagnostics")}
         >
           {t("about.diagnostics.open")}
+        </Button>
+      ),
+    },
+    {
+      id: "log",
+      title: t("about.log.title"),
+      desc: t("about.log.desc"),
+      control: (
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            void revealLog().catch(() => toast.error(t("crash:logFailed")))
+          }
+        >
+          {t("about.log.show")}
         </Button>
       ),
     },

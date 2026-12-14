@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { AppShell } from "@/app/shell/AppShell";
 import { Titlebar } from "@/app/shell/Titlebar";
+import { useCrashNotice } from "@/features/crash/useCrashNotice";
 import { useAutoReconnect } from "@/features/devices/useAutoReconnect";
 import { useDeviceTracking } from "@/features/devices/useDeviceTracking";
 import { scanAdb } from "@/features/onboarding/api";
@@ -21,6 +22,7 @@ export function App() {
   useApplyTheme();
   useLoginLaunch();
   useCapturesDir();
+  useCrashNotice();
   const adb = useAdb((s) => s.adb);
   const setAdb = useAdb((s) => s.setAdb);
   const onboardingDone = useSettings((s) => s.onboardingDone);

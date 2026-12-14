@@ -7,6 +7,8 @@ import { Sidebar } from "@/app/shell/Sidebar";
 import { StatusBar } from "@/app/shell/StatusBar";
 import { Titlebar } from "@/app/shell/Titlebar";
 import { ApkInstallHost } from "@/features/apps";
+import { ErrorBoundary } from "@/features/crash/ErrorBoundary";
+import { ErrorScreen } from "@/features/crash/ErrorScreen";
 import { ConnectSheet } from "@/features/devices/ConnectSheet";
 import { DeviceGate } from "@/features/devices/DeviceGate";
 import { useDeviceShortcuts } from "@/features/devices/useDeviceShortcuts";
@@ -43,11 +45,19 @@ export function AppShell() {
       <div className="flex min-h-0 flex-1">
         <Sidebar />
         <main className="bg-background min-w-0 flex-1">
-          <Suspense fallback={null}>
-            <DeviceGate section={section}>
-              <Page />
-            </DeviceGate>
-          </Suspense>
+          <ErrorBoundary
+            key={section}
+            name={`section ${section}`}
+            fallback={(details, retry) => (
+              <ErrorScreen details={details} onRetry={retry} />
+            )}
+          >
+            <Suspense fallback={null}>
+              <DeviceGate section={section}>
+                <Page />
+              </DeviceGate>
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
       <StatusBar />

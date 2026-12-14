@@ -1,5 +1,6 @@
 pub mod adb;
 mod commands;
+mod crash_log;
 pub mod device;
 pub mod error;
 pub mod localfs;
@@ -12,6 +13,8 @@ mod tray;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // First, so it also records failures of everything below.
+        .plugin(crash_log::plugin())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_opener::init())
@@ -175,6 +178,9 @@ pub fn run() {
             commands::adb::platform_tools_latest,
             commands::login::login_launch_settle,
             commands::logcat::crash_watch,
+            commands::crash_log::log_ui_error,
+            commands::crash_log::take_crash_notice,
+            commands::crash_log::reveal_log,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

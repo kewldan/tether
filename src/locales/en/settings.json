@@ -176,6 +176,11 @@
       "desc": "Checks the adb server, USB and permissions, and builds a report for issues.",
       "open": "Open diagnostics"
     },
+    "log": {
+      "title": "Error log",
+      "desc": "Crashes and errors, kept only on this computer. Attach it when you report a problem.",
+      "show": "Show in folder"
+    },
     "onboarding": {
       "title": "Welcome screens",
       "desc": "Walk through finding adb and preparing a phone again.",

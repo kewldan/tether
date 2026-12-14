@@ -2,6 +2,7 @@ pub mod adb;
 pub mod apps;
 pub mod bugreport;
 pub mod connection;
+pub mod crash_log;
 pub mod dev_settings;
 pub mod devices;
 pub mod diagnostics;
