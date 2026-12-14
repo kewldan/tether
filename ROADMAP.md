@@ -12,7 +12,6 @@ already works; this is the work that comes next.
 
 - [ ] macOS Developer ID signing and notarization (needs a paid Apple Developer Program membership)
 - [ ] Windows Authenticode signing (no SmartScreen warning)
-- [ ] Get microsoft/winget-pkgs#462140 merged (automatic winget updates start working after that)
 - [ ] Flathub package
 - [ ] Linux arm64 builds (Google ships no platform-tools there, so adb comes
       from the package manager)

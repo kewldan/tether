@@ -76,6 +76,11 @@ You can choose other folders for captures and downloads in Settings.
   intent draft, logcat filters and presets, saved port-forwarding rules,
   file manager bookmarks and last opened folders, settings profiles, the
   original values of device settings you changed, and failed bug reports.
+- In versions newer than 0.1.2, an error log (`tether.log`) with the app
+  version, your operating system, and the text of crashes and errors. That
+  text can mention file paths, app names or device serial numbers. The log
+  is never sent anywhere; you can open it with **Settings › About › Error
+  log**.
 - Cached app names and icons, the latest known platform-tools version, and
   platform-tools itself if you chose to download it.
 
@@ -84,7 +89,7 @@ App data is kept in folders named `dev.kewldan.tether`:
 | OS | Folders |
 |---|---|
 | Windows | `%APPDATA%\dev.kewldan.tether`, `%LOCALAPPDATA%\dev.kewldan.tether` |
-| macOS | `dev.kewldan.tether` in `~/Library/Application Support`, `~/Library/Caches` and `~/Library/WebKit` |
+| macOS | `dev.kewldan.tether` in `~/Library/Application Support`, `~/Library/Caches`, `~/Library/Logs` and `~/Library/WebKit` |
 | Linux | `~/.local/share/dev.kewldan.tether`, `~/.cache/dev.kewldan.tether` |
 
 Files you drag out of Tether are first copied to a `tether-drag` folder in
