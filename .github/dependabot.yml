@@ -7,6 +7,15 @@ updates:
     groups:
       frontend:
         patterns: ["*"]
+    # Must match the minor versions of the Rust crates, and tauri 2.13 needs
+    # gtk 0.19 while `drag` still uses 0.18. Remove once `drag` is updated.
+    ignore:
+      - dependency-name: "@tauri-apps/api"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@tauri-apps/cli"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@tauri-apps/plugin-dialog"
+        update-types: ["version-update:semver-minor"]
   - package-ecosystem: cargo
     directory: /src-tauri
     schedule:

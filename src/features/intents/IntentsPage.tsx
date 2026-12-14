@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import type { TFunction } from "i18next";
 import {
   Check,
   ChevronDown,
@@ -581,7 +582,7 @@ function ExtraRow({
   );
 }
 
-type T = (key: string, options?: Record<string, unknown>) => string;
+type T = TFunction<"intents">;
 
 function failureText(t: T, result: IntentResult): string {
   switch (result.errorKind) {

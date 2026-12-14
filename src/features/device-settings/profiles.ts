@@ -142,7 +142,7 @@ const fmtScale = (v: number) =>
 
 /** One change as a short phrase: "animations 0", "GPU bars on". */
 export function describeChange(change: DevChange, t: TFunction): string {
-  const p = (key: string, values?: Record<string, unknown>) =>
+  const p = (key: string, values: Record<string, unknown> = {}) =>
     t(`device-settings:profiles.change.${key}`, values);
   const onOff = (v: boolean | null) => p(v ? "on" : "off");
   switch (change.key) {

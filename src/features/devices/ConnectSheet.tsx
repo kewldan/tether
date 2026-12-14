@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { TFunction } from "i18next";
 import {
   AlertCircle,
   Check,
@@ -583,10 +584,7 @@ function CodeInput({
   );
 }
 
-function ago(
-  ms: number,
-  t: (k: string, o?: Record<string, unknown>) => string,
-) {
+function ago(ms: number, t: TFunction<"devices">) {
   const mins = Math.floor((Date.now() - ms) / 60_000);
   if (mins < 60 * 24) return t("wifi.ip.today");
   const days = Math.floor(mins / (60 * 24));

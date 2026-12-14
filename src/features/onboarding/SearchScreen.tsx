@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import {
   ArrowRight,
   Check,
@@ -225,7 +226,7 @@ function CheckRow({
 /** Row label and detail line for one checked group of places. */
 export function describe(
   check: LocationCheck,
-  t: (key: string, opts?: Record<string, unknown>) => string,
+  t: TFunction<"onboarding">,
 ): { label: string; detail: string } {
   const label = t(`search.kind.${check.kind}`);
   if (check.found) return { label, detail: tildify(check.found) };

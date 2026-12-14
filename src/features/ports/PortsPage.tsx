@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { TFunction } from "i18next";
 import {
   Bug,
   ChevronRight,
@@ -307,11 +308,7 @@ function SpecField({
   );
 }
 
-function specError(
-  t: (key: string, o?: Record<string, string>) => string,
-  r: SpecResult,
-  side: string,
-) {
+function specError(t: TFunction<"ports">, r: SpecResult, side: string) {
   if (r.ok || r.reason === "empty") return null;
   return t(`invalid.${r.reason}`, { side });
 }

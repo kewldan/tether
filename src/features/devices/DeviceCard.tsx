@@ -1,4 +1,5 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
+import type { TFunction } from "i18next";
 import {
   Cpu,
   Ellipsis,
@@ -89,10 +90,7 @@ function fail(t: (k: string) => string) {
     toast.error(t("card.failed"), { description: e.message });
 }
 
-export function relativeAgo(
-  ms: number,
-  t: (k: string, o?: Record<string, unknown>) => string,
-) {
+export function relativeAgo(ms: number, t: TFunction<"devices">) {
   const mins = Math.max(0, Math.round((Date.now() - ms) / 60_000));
   if (mins < 1) return t("card.justNow");
   if (mins < 60) return t("card.minAgo", { count: mins });

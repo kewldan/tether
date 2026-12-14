@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getVersion } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import type { TFunction } from "i18next";
 import {
   Check as CheckIcon,
   Minus,
@@ -247,10 +248,7 @@ function Summary({ report }: { report: DiagnosticsReport }) {
   );
 }
 
-function uptime(
-  secs: number,
-  t: (k: string, o?: Record<string, unknown>) => string,
-) {
+function uptime(secs: number, t: TFunction<"diagnostics">) {
   if (secs < 60) return t("time.seconds", { count: secs });
   if (secs < 3600) return t("time.minutes", { count: Math.round(secs / 60) });
   if (secs < 86_400) return t("time.hours", { count: Math.round(secs / 3600) });

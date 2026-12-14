@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { TFunction } from "i18next";
 import {
   ArrowDown,
   ArrowUp,
@@ -313,10 +314,7 @@ function Legend({
 
 const times = (s: PerfSample[]) => s.map((x) => x.time);
 
-function clusterLabel(
-  t: (k: string, o?: Record<string, unknown>) => string,
-  cpu: CpuInfo | null,
-) {
+function clusterLabel(t: TFunction<"performance">, cpu: CpuInfo | null) {
   if (!cpu || cpu.cores === 0) return "";
   const c = cpu.clusters;
   if (c.length <= 1) return t("cores", { count: cpu.cores });
